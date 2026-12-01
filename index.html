@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>حجز رومات فري فاير | Free Fire Rooms</title>
+
+  <!-- بطاقة المعاينة عند مشاركة الرابط -->
+  <meta property="og:title" content="سجل الآن في رومات فري فاير 🔥" />
+  <meta property="og:description" content="احجز رومك (1v1 - 2v2 - 4v4 - Battle Royale) وحدد إعدادات اللعب والوقت بسهولة." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#ff7b00" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-dark: #0e1015;
+      --bg-card: #171a22;
+      --bg-input: #1f2430;
+      --border-color: #2c3242;
+      --accent: #ff7b00;
+      --accent-hover: #ff922b;
+      --accent-soft: rgba(255, 123, 0, 0.14);
+      --text-main: #f5f7fa;
+      --text-muted: #9aa3b2;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --warning: #eab308;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Cairo', sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      background-image:
+        radial-gradient(circle at top right, rgba(255, 123, 0, 0.16), transparent 45%),
+        radial-gradient(circle at bottom left, rgba(59, 130, 246, 0.10), transparent 45%);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 20px 14px 48px;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .title-gradient {
+      font-size: 1.7rem;
+      font-weight: 800;
+      background: linear-gradient(90deg, #ff7b00, #ffb703);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      margin-top: 4px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 10px 16px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: 0.2s ease;
+    }
+
+    .btn-share {
+      background: var(--accent-soft);
+      color: var(--accent-hover);
+      border: 1px solid rgba(255, 123, 0, 0.35);
+    }
+
+    .btn-share:hover {
+      background: rgba(255, 123, 0, 0.24);
+    }
+
+    .btn-primary {
+      width: 100%;
+      background: linear-gradient(135deg, #ff7b00, #f55700);
+      color: #fff;
+      padding: 13px 18px;
+      font-size: 1rem;
+      margin-top: 8px;
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.08);
+    }
+
+    .btn-small {
+      padding: 6px 12px;
+      font-size: 0.82rem;
+      border-radius: 9px;
+    }
+
+    .btn-approve {
+      background: rgba(22, 163, 74, 0.18);
+      color: #4ade80;
+      border: 1px solid rgba(22, 163, 74, 0.4);
+    }
+
+    .btn-reject {
+      background: rgba(220, 38, 38, 0.18);
+      color: #f87171;
+      border: 1px solid rgba(220, 38, 38, 0.4);
+    }
+
+    .btn-whatsapp {
+      background: rgba(37, 211, 102, 0.18);
+      color: #4ade80;
+      border: 1px solid rgba(37, 211, 102, 0.4);
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      background: var(--bg-card);
+      padding: 6px;
+      border-radius: 14px;
+      border: 1px solid var(--border-color);
+      margin-bottom: 18px;
+    }
+
+    .tab-btn {
+      background: transparent;
+      color: var(--text-muted);
+      border: none;
+      border-radius: 10px;
+      padding: 10px 8px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    @media (max-width: 560px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-main);
+      margin-bottom: 6px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      border-radius: 11px;
+      padding: 11px 12px;
+      font-size: 0.92rem;
+      outline: none;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--accent);
+    }
+
+    .mode-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .mode-option {
+      background: var(--bg-input);
+      border: 1.5px solid var(--border-color);
+      border-radius: 12px;
+      padding: 12px;
+      cursor: pointer;
+      text-align: center;
+      transition: 0.2s ease;
+    }
+
+    .mode-option.selected {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .mode-title {
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--text-main);
+    }
+
+    .mode-desc {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .request-item {
+      background: var(--bg-input);
+      border: 1px solid var(--border-color);
+      border-radius: 13px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .request-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .badge-pending {
+      background: rgba(234, 179, 8, 0.18);
+      color: #facc15;
+    }
+
+    .badge-approved {
+      background: rgba(22, 163, 74, 0.18);
+      color: #4ade80;
+    }
+
+    .badge-rejected {
+      background: rgba(220, 38, 38, 0.18);
+      color: #f87171;
+    }
+
+    .request-details {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .request-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .empty-msg {
+      text-align: center;
+      color: var(--text-muted);
+      padding: 24px 10px;
+      font-size: 0.92rem;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #1f2937;
+      color: #fff;
+      border: 1px solid var(--accent);
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: 0.25s ease;
+      z-index: 999;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .success-box {
+      display: none;
+      background: rgba(22, 163, 74, 0.14);
+      border: 1px solid rgba(22, 163, 74, 0.45);
+      color: #86efac;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 14px;
+      font-size: 0.92rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div>
+        <h1 class="title-gradient">🔥 ساحة رومات فري فاير</h1>
+        <p class="subtitle">سجل طلبك الآن، تابع حالة الطلبات، وأدر الرومات بسهولة.</p>
+      </div>
+      <button type="button" class="btn btn-share" onclick="sharePageLink()">
+        🔗 مشاركة الرابط
+      </button>
+    </div>
+
+    <!-- أشرطة التنقل بين الأقسام الثلاثة -->
+    <div class="tabs" role="tablist">
+      <button type="button" id="tab-btn-request" class="tab-btn active" onclick="switchTab('request')">
+        📝 طلب روم
+      </button>
+      <button type="button" id="tab-btn-requests" class="tab-btn" onclick="switchTab('requests')">
+        📋 الطلبات (<span id="requestsCount">0</span>)
+      </button>
+      <button type="button" id="tab-btn-admin" class="tab-btn" onclick="switchTab('admin')">
+        ⚙️ المشرف
+      </button>
+    </div>
+
+    <!-- القسم 1: نموذج طلب روم -->
+    <section id="tab-request" class="tab-panel active">
+      <div id="successBox" class="success-box">
+        ✅ تم تسجيل طلب الروم بنجاح! يمكنك متابعته من تبويب <strong>الطلبات</strong> أو إرساله عبر واتساب.
+      </div>
+
+      <form id="roomForm" onsubmit="handleFormSubmit(event)">
+        <div class="card">
+          <div class="card-title">🎮 بيانات اللاعب</div>
+          <div class="grid-2">
+            <div class="field">
+              <label for="playerName">اسمك داخل اللعبة / الكلان *</label>
+              <input type="text" id="playerName" required placeholder="مثال: DRAGON_FF" />
+            </div>
+            <div class="field">
+              <label for="uid">الآيدي (UID) *</label>
+              <input type="text" id="uid" required placeholder="1234567890" />
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label for="phone">رقم الواتساب *</label>
+              <input type="tel" id="phone" required placeholder="05xxxxxxxx" />
+            </div>
+            <div class="field">
+              <label for="playTime">وقت اللعب المقترح *</label>
+              <input type="datetime-local" id="playTime" required />
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">⚔️ إعدادات الروم</div>
+          <div class="field">
+            <label>نوع التحدي *</label>
+            <div class="mode-grid" id="modeGrid">
+              <div class="mode-option selected" data-mode="1v1 (تحدي فردي)" onclick="selectMode(this)">
+                <div class="mode-title">1v1</div>
+                <div class="mode-desc">تحدي فردي</div>
+              </div>
+              <div class="mode-option" data-mode="2v2 (ثنائي)" onclick="selectMode(this)">
+                <div class="mode-title">2v2</div>
+                <div class="mode-desc">ثنائي (Duo)</div>
+              </div>
+              <div class="mode-option" data-mode="4v4 (كلاش سكواد)" onclick="selectMode(this)">
+                <div class="mode-title">4v4</div>
+                <div class="mode-desc">كلاش سكواد</div>
+              </div>
+              <div class="mode-option" data-mode="Battle Royale" onclick="selectMode(this)">
+                <div class="mode-title">Battle Royale</div>
+                <div class="mode-desc">باتل رويال</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="map">الخريطة</label>
+              <select id="map">
+                <option value="برمودا (Bermuda)">برمودا (Bermuda)</option>
+                <option value="كالاهاري (Kalahari)">كالاهاري (Kalahari)</option>
+                <option value="برغatories / Purgatory">برغاتوري (Purgatory)</option>
+                <option value="ألبين (Alpine)">ألبين (Alpine)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="weapons">الأسلحة</label>
+              <select id="weapons">
+                <option value="افتراضي / المتجر">افتراضي / المتجر</option>
+                <option value="شوتغان فقط">شوتغان فقط</option>
+                <option value="وان تاب (One Tap)">وان تاب (One Tap)</option>
+                <option value="عشوائي">عشوائي</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="ammo">الذخيرة</label>
+              <select id="ammo">
+                <option value="محدودة (Limited Ammo: No)">محدودة (No)</option>
+                <option value="غير محدودة (Limited Ammo: Yes)">غير محدودة (Yes)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="skills">المهارات</label>
+              <select id="skills">
+                <option value="مفعّلة">مفعّلة</option>
+                <option value="معطّلة (No Skills)">معطّلة (No Skills)</option>
+              </select>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary">
+            🚀 إرسال طلب الروم
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- القسم 2: قائمة الطلبات -->
+    <section id="tab-requests" class="tab-panel">
+      <div class="card">
+        <div class="card-title">📋 الطلبات المسجلة</div>
+        <div id="requestsList"></div>
+      </div>
+    </section>
+
+    <!-- القسم 3: لوحة المشرف -->
+    <section id="tab-admin" class="tab-panel">
+      <div class="card">
+        <div class="card-title">⚙️ إعدادات المشرف والواتساب</div>
+        <div class="field">
+          <label for="adminWhatsapp">رقم واتساب المشرف لاستقبال الطلبات (مع رمز الدولة بدون + أو أصفار)</label>
+          <input type="text" id="adminWhatsapp" placeholder="مثال: 966501234567 أو 2348012345678" />
+        </div>
+        <div class="request-actions">
+          <button type="button" class="btn btn-approve btn-small" onclick="saveAdminSettings()">
+            💾 حفظ الإعدادات
+          </button>
+          <button type="button" class="btn btn-reject btn-small" onclick="clearAllRequests()">
+            🗑️ مسح جميع الطلبات
+          </button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">🛡️ إدارة طلبات اللاعبين</div>
+        <div id="adminRequestsList"></div>
+      </div>
+    </section>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const STORAGE_KEY = 'ff_room_requests_v1';
+    const ADMIN_WA_KEY = 'ff_admin_whatsapp_v1';
+
+    let selectedMode = '1v1 (تحدي فردي)';
+    let requestsData = loadRequests();
+
+    function loadRequests() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveRequests() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(requestsData));
+      renderRequests();
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => {
+        toast.classList.remove('show');
+      }, 2500);
+    }
+
+    function switchTab(tabName) {
+      const panels = document.querySelectorAll('.tab-panel');
+      const buttons = document.querySelectorAll('.tab-btn');
+
+      panels.forEach((panel) => panel.classList.remove('active'));
+      buttons.forEach((btn) => btn.classList.remove('active'));
+
+      const targetPanel = document.getElementById(`tab-${tabName}`);
+      const targetBtn = document.getElementById(`tab-btn-${tabName}`);
+
+      if (targetPanel) targetPanel.classList.add('active');
+      if (targetBtn) targetBtn.classList.add('active');
+
+      if (tabName === 'admin') {
+        document.getElementById('adminWhatsapp').value = localStorage.getItem(ADMIN_WA_KEY) || '';
+      }
+      renderRequests();
+    }
+
+    function selectMode(element) {
+      document.querySelectorAll('.mode-option').forEach((opt) => opt.classList.remove('selected'));
+      element.classList.add('selected');
+      selectedMode = element.getAttribute('data-mode') || '1v1 (تحدي فردي)';
+    }
+
+    function setDefaultDateTime() {
+      const input = document.getElementById('playTime');
+      if (!input) return;
+      const now = new Date(Date.now() + 30 * 60 * 1000);
+      const localISO = new Date(now.getTime() - now.getTimezoneOffset() * 60000)
+        .toISOString()
+        .slice(0, 16);
+      input.value = localISO;
+    }
+
+    function resetAfterSuccess() {
+      const form = document.getElementById('roomForm');
+      form.reset();
+      setDefaultDateTime();
+
+      const firstMode = document.querySelector('.mode-option');
+      if (firstMode) {
+        selectMode(firstMode);
+      }
+
+      form.style.display = 'block';
+      const successBox = document.getElementById('successBox');
+      if (successBox) {
+        successBox.style.display = 'block';
+      }
+    }
+
+    function formatDate(dateStr) {
+      if (!dateStr) return '-';
+      const d = new Date(dateStr);
+      if (isNaN(d.getTime())) return dateStr;
+      return d.toLocaleString('ar-EG', {
+        year: 'numeric',
+        month: 'short',
+        day: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit'
+      });
+    }
+
+    function sendToWhatsAppObj(req) {
+      const adminPhone = (localStorage.getItem(ADMIN_WA_KEY) || '').replace(/[^\d]/g, '');
+      const text =
+        `*طلب روم فري فاير جديد* 🔥\n` +
+        `👤 *الاسم:* ${req.playerName}\n` +
+        `🆔 *الآيدي (UID):* ${req.uid}\n` +
+        `📞 *واتساب اللاعب:* ${req.phone}\n` +
+        `⚔️ *النوع:* ${req.mode}\n` +
+        `🗺️ *الخريطة:* ${req.map}\n` +
+        `🔫 *الأسلحة:* ${req.weapons}\n` +
+        `♾️ *الذخيرة:* ${req.ammo}\n` +
+        `⚡ *المهارات:* ${req.skills}\n` +
+        `⏰ *الوقت:* ${formatDate(req.playTime)}`;
+
+      const baseUrl = adminPhone ? `https://wa.me/${adminPhone}` : 'https://wa.me/';
+      const url = `${baseUrl}?text=${encodeURIComponent(text)}`;
+      window.open(url, '_blank');
+    }
+
+    function handleFormSubmit(event) {
+      event.preventDefault();
+
+      const newReq = {
+        id: Date.now().toString(),
+        playerName: document.getElementById('playerName').value.trim(),
+        uid: document.getElementById('uid').value.trim(),
+        phone: document.getElementById('phone').value.trim(),
+        playTime: document.getElementById('playTime').value,
+        mode: selectedMode,
+        map: document.getElementById('map').value,
+        weapons: document.getElementById('weapons').value,
+        ammo: document.getElementById('ammo').value,
+        skills: document.getElementById('skills').value,
+        status: 'pending'
+      };
+
+      requestsData.unshift(newReq);
+      saveRequests();
+      resetAfterSuccess();
+      showToast('تم إضافة طلب الروم بنجاح');
+    }
+
+    function updateRequestStatus(id, newStatus) {
+      requestsData = requestsData.map((item) =>
+        item.id === id ? { ...item, status: newStatus } : item
+      );
+      saveRequests();
+      showToast(newStatus === 'approved' ? 'تمت الموافقة على الطلب' : 'تم رفض الطلب');
+    }
+
+    function getStatusBadge(status) {
+      if (status === 'approved') {
+        return '<span class="badge badge-approved">مقبول</span>';
+      }
+      if (status === 'rejected') {
+        return '<span class="badge badge-rejected">مرفوض</span>';
+      }
+      return '<span class="badge badge-pending">قيد الانتظار</span>';
+    }
+
+    function renderRequests() {
+      const countEl = document.getElementById('requestsCount');
+      const listEl = document.getElementById('requestsList');
+      const adminListEl = document.getElementById('adminRequestsList');
+
+      if (countEl) {
+        countEl.textContent = requestsData.length;
+      }
+
+      if (!requestsData.length) {
+        const emptyHtml = '<div class="empty-msg">لا توجد طلبات مسجلة حالياً.</div>';
+        if (listEl) listEl.innerHTML = emptyHtml;
+        if (adminListEl) adminListEl.innerHTML = emptyHtml;
+        return;
+      }
+
+      if (listEl) {
+        listEl.innerHTML = requestsData
+          .map(
+            (req) => `
+          <div class="request-item">
+           <div class="request-top">
+  <strong>🎮 ${req.playerName} (${req.uid})</strong>
+  ${getStatusBadge(req.status)}
+</div>
+            <div class="request-details">
+              ⚔️ النوع: <strong>${req.mode}</strong> | 🗺️ الخريطة: ${req.map}<br />
+              🔫 الأسلحة: ${req.weapons} | ♾️ الذخيرة: ${req.ammo} | ⚡ المهارات: ${req.skills}<br />
+              ⏰ الوقت: ${formatDate(req.playTime)}
+            </div>
+            <div class="request-actions">
+              <button type="button" class="btn btn-whatsapp btn-small" onclick='sendToWhatsAppObj(${JSON.stringify(req)})'>
+                💬 إرسال عبر واتساب
+              </button>
+            </div>
+          </div>
+        `
+          )
+          .join('');
+      }
+
+      if (adminListEl) {
+        adminListEl.innerHTML = requestsData
+          .map(
+            (req) => `
+          <div class="request-item">
+            <div class="request-top">
+              <strong>🎮 ${req.playerName} — UID: ${req.uid}</strong>
+              ${getStatusBadge(req.status)}
+            </div>
+            <div class="request-details">
+              📞 واتساب: ${req.phone} | ⚔️ ${req.mode} | ⏰ ${formatDate(req.playTime)}
+            </div>
+            <div class="request-actions">
+              <button type="button" class="btn btn-approve btn-small" onclick="updateRequestStatus('${req.id}', 'approved')">
+                ✅ قبول
+              </button>
+              <button type="button" class="btn btn-reject btn-small" onclick="updateRequestStatus('${req.id}', 'rejected')">
+                ❌ رفض
+              </button>
+              <button type="button" class="btn btn-whatsapp btn-small" onclick='sendToWhatsAppObj(${JSON.stringify(req)})'>
+                💬 واتساب
+              </button>
+            </div>
+          </div>
+        `
+          )
+          .join('');
+      }
+    }
+
+    function saveAdminSettings() {
+      const phone = document.getElementById('adminWhatsapp').value.trim();
+      localStorage.setItem(ADMIN_WA_KEY, phone);
+      showToast('تم حفظ رقم واتساب المشرف');
+    }
+
+    function clearAllRequests() {
+      requestsData = [];
+      saveRequests();
+      showToast('تم مسح جميع الطلبات');
+    }
+
+    function sharePageLink() {
+      const url = window.location.href;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(() => showToast('تم نسخ رابط الصفحة')).catch(() => showToast(url));
+      } else {
+        showToast(url);
+      }
+    }
+
+    setDefaultDateTime();
+    renderRequests();
+  </script>
+</body>
+</html>
